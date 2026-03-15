@@ -84,7 +84,7 @@ export default function ProgressScreen({ navigation }) {
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
                     <Text style={styles.backText}>←</Text>
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>📅 Programa 8 Semanas</Text>
+                <Text style={styles.headerTitle}>📅 Bulking 1</Text>
             </View>
 
             {/* Tabs */}

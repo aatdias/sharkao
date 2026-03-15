@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Viny Castro Team",
+    "name": "Sharkao Consultoria",
     "slug": "viny-castro-team",
-    "version": "1.0.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": false,
+    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -14,18 +14,36 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.vinycastroteam.app"
+      "bundleIdentifier": "com.vinycastroteam.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0D0D1A"
       },
-      "package": "com.vinycastroteam.app",
-      "edgeToEdgeEnabled": true
+      "package": "com.sharkao",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "./plugins/withFixBuildGradle",
+      "@react-native-google-signin/google-signin"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ee00ab58-611f-44bf-9a60-f7787746c42b"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ee00ab58-611f-44bf-9a60-f7787746c42b"
     }
   }
 }

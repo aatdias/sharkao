@@ -1,0 +1,7 @@
+Starting project at C:\Users\marketplace\Documents\antigravity\app
+Starting Metro Bundler
+CommandError: failed to start tunnel
+
+remote gone away
+
+Check the Ngrok status page for outages: https://status.ngrok.com/

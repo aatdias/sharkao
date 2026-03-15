@@ -15,6 +15,29 @@ import { markWorkoutComplete, formatDateKey } from '../utils/storage';
 import PEBadge from '../components/PEBadge';
 import RestTimer from '../components/RestTimer';
 
+const ClickableNotes = ({ notes, navigation }) => {
+    if (!notes) return null;
+    const parts = notes.split(/(feeder|bracing|aquecimento)/gi);
+    return (
+        <Text style={styles.exNotes}>
+            💡 {parts.map((part, i) => {
+                if (/^(feeder|bracing|aquecimento)$/i.test(part)) {
+                    return (
+                        <Text
+                            key={i}
+                            style={{ textDecorationLine: 'underline', color: '#BB86FC', fontWeight: 'bold' }}
+                            onPress={() => navigation.navigate('Instructions')}
+                        >
+                            {part}
+                        </Text>
+                    );
+                }
+                return <Text key={i}>{part}</Text>;
+            })}
+        </Text>
+    );
+};
+
 export default function WorkoutScreen({ route, navigation }) {
     const { dayId, week = 1 } = route.params;
     const workout = WORKOUTS[dayId];
@@ -110,13 +133,18 @@ export default function WorkoutScreen({ route, navigation }) {
                 <View style={styles.section}>
                     <Text style={styles.sectionTitle}>Antes de Começar</Text>
                     {DAILY_INSTRUCTIONS.preworkout.map((item) => (
-                        <View key={item.id} style={styles.instructionRow}>
+                        <TouchableOpacity
+                            key={item.id}
+                            style={styles.instructionRow}
+                            onPress={() => navigation.navigate('Instructions')}
+                            activeOpacity={0.8}
+                        >
                             <Text style={styles.instrIcon}>{item.icon}</Text>
                             <View>
                                 <Text style={styles.instrTitle}>{item.title}</Text>
                                 <Text style={styles.instrDesc}>{item.description}</Text>
                             </View>
-                        </View>
+                        </TouchableOpacity>
                     ))}
                 </View>
 
@@ -135,9 +163,13 @@ export default function WorkoutScreen({ route, navigation }) {
                                     <Text style={styles.exMuscle}>{exercise.muscle}</Text>
                                 </View>
                                 {exercise.feeder && (
-                                    <View style={styles.feederBadge}>
+                                    <TouchableOpacity
+                                        style={styles.feederBadge}
+                                        onPress={() => navigation.navigate('Instructions')}
+                                        activeOpacity={0.8}
+                                    >
                                         <Text style={styles.feederText}>⚡ Feeder</Text>
-                                    </View>
+                                    </TouchableOpacity>
                                 )}
                                 {exercise.videoUrl && (
                                     <TouchableOpacity
@@ -175,9 +207,7 @@ export default function WorkoutScreen({ route, navigation }) {
                             </View>
 
                             {/* Notas */}
-                            {exercise.notes ? (
-                                <Text style={styles.exNotes}>💡 {exercise.notes}</Text>
-                            ) : null}
+                            <ClickableNotes notes={exercise.notes} navigation={navigation} />
 
                             {/* Séries checkboxes */}
                             <View style={styles.setsRow}>

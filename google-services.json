@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "597320320116",
+    "project_id": "festive-freedom-383614",
+    "storage_bucket": "festive-freedom-383614.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:597320320116:android:da8456abff5211853fbd21",
+        "android_client_info": {
+          "package_name": "com.sharkao"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "597320320116-ttdvtm258qdssbt42krinu9v14bdtilv.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "597320320116-28tl31gkibpte60fh0e37to8ms7pmkpi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sharkao",
+            "certificate_hash": "ec0fc3ceb9834a68f1b0a177e83ec055da1a35d5"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhAVQmkMF_EMeXis9-ZP0I2m53iliHMj4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "597320320116-ttdvtm258qdssbt42krinu9v14bdtilv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
